@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="行情趋势雷达与股票风险体检工作台演示原型" />
+  <title>智策雷达 - 行情趋势与股票风险</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="market-strip" aria-label="市场指数概览">
+    <div class="market-strip__inner">
+      <span class="market-strip__label"><i data-lucide="radio" aria-hidden="true"></i> 市场温度 <b>偏强</b></span>
+      <span>上证指数 <b class="is-up">3,468.21&nbsp; +0.82%</b></span>
+      <span>深证成指 <b class="is-up">11,284.63&nbsp; +1.12%</b></span>
+      <span>创业板指 <b class="is-down">2,389.17&nbsp; -0.26%</b></span>
+      <span class="demo-label">演示数据</span>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand__mark"><i data-lucide="radar" aria-hidden="true"></i></span>
+        <span><strong>智策雷达</strong><small>MARKET INTELLIGENCE</small></span>
+      </div>
+
+      <nav class="side-nav" aria-label="主导航">
+        <button class="side-nav__item is-active" type="button" data-page="radar">
+          <i data-lucide="chart-no-axes-combined" aria-hidden="true"></i><span>行情趋势雷达</span>
+        </button>
+        <button class="side-nav__item" type="button" data-page="risk">
+          <i data-lucide="shield-alert" aria-hidden="true"></i><span>股票风险体检</span>
+        </button>
+        <button class="side-nav__item" type="button" data-page="watchlist">
+          <i data-lucide="star" aria-hidden="true"></i><span>我的自选</span><span class="nav-count" id="watchCount">2</span>
+        </button>
+      </nav>
+
+      <div class="side-section">
+        <p class="side-section__title">数据与设置</p>
+        <button class="side-nav__item" type="button" data-page="sources">
+          <i data-lucide="database" aria-hidden="true"></i><span>数据源</span>
+        </button>
+        <button class="side-nav__item" type="button" data-page="settings">
+          <i data-lucide="settings" aria-hidden="true"></i><span>预警设置</span>
+        </button>
+      </div>
+
+      <div class="data-status">
+        <span class="status-dot"></span>
+        <div><strong>演示数据已就绪</strong><small>最后刷新 14:30:06</small></div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="app-header">
+        <button class="icon-button menu-button" type="button" id="menuButton" aria-label="打开菜单">
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+        <div class="stock-search" role="search">
+          <i data-lucide="search" aria-hidden="true"></i>
+          <input id="stockSearch" type="search" autocomplete="off" placeholder="输入股票名称或代码，如 300750" aria-label="搜索股票" />
+          <kbd>Enter</kbd>
+          <div class="search-results" id="searchResults" role="listbox" aria-label="股票搜索结果"></div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-button" type="button" id="refreshButton" aria-label="刷新数据" title="刷新数据">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          </button>
+          <button class="icon-button has-notice" type="button" aria-label="查看预警" title="查看预警">
+            <i data-lucide="bell" aria-hidden="true"></i>
+          </button>
+          <button class="profile-button" type="button"><span>研</span><b>研究员</b></button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="page is-active" id="page-radar" aria-labelledby="radarTitle">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow"><span class="live-dot"></span> 盘中扫描</p>
+              <h1 id="radarTitle">行情趋势雷达</h1>
+              <p>把趋势、量能、资金和市场共振放进同一个筛选面。</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button button--ghost" type="button" id="radarHelp"><i data-lucide="circle-help" aria-hidden="true"></i>指标说明</button>
+              <button class="button button--primary" type="button" id="createAlert"><i data-lucide="bell-plus" aria-hidden="true"></i>创建预警</button>
+            </div>
+          </div>
+
+          <section class="market-overview" aria-label="今日市场概览">
+            <article class="metric-card">
+              <div class="metric-card__top"><span>市场热度</span><i data-lucide="flame" aria-hidden="true"></i></div>
+              <strong class="metric-value">78<small>/100</small></strong>
+              <div class="metric-foot"><span class="tag tag--red">偏强</span><span>较昨日 +6</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-card__top"><span>上涨 / 下跌</span><i data-lucide="activity" aria-hidden="true"></i></div>
+              <strong class="metric-value"><span class="is-up">3,216</span><small> / </small><span class="is-down">1,472</span></strong>
+              <div class="breadth-bar" aria-label="上涨股票占比 68%"><span style="width:68%"></span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-card__top"><span>强势主题</span><i data-lucide="zap" aria-hidden="true"></i></div>
+              <strong class="metric-value">12<small> 个</small></strong>
+              <div class="metric-foot"><span class="tag tag--red">机器人</span><span>AI 算力领先</span></div>
+            </article>
+            <article class="metric-card">
+              <div class="metric-card__top"><span>高风险异动</span><i data-lucide="triangle-alert" aria-hidden="true"></i></div>
+              <strong class="metric-value">7<small> 只</small></strong>
+              <div class="metric-foot"><span class="tag tag--amber">需复核</span><span>2 只新增</span></div>
+            </article>
+          </section>
+
+          <section class="tool-panel radar-tool">
+            <div class="tool-panel__header">
+              <div class="panel-tabs" role="tablist" aria-label="雷达视图">
+                <button class="panel-tab is-active" type="button" data-radar-tab="stocks" role="tab" aria-selected="true">个股雷达</button>
+                <button class="panel-tab" type="button" data-radar-tab="sectors" role="tab" aria-selected="false">板块热力</button>
+              </div>
+              <span class="update-time"><i data-lucide="clock-3" aria-hidden="true"></i>14:30 更新</span>
+            </div>
+
+            <div class="filter-bar" aria-label="雷达筛选条件">
+              <label>市场
+                <select id="marketFilter">
+                  <option value="all">全部 A 股</option>
+                  <option value="sh">沪市</option>
+                  <option value="sz">深市</option>
+                  <option value="cy">创业板</option>
+                </select>
+              </label>
+              <label>趋势
+                <select id="trendFilter">
+                  <option value="all">全部趋势</option>
+                  <option value="strong">强势上行</option>
+                  <option value="breakout">突破确认</option>
+                  <option value="watch">蓄势观察</option>
+                </select>
+              </label>
+              <label>最低雷达分
+                <select id="scoreFilter">
+                  <option value="0">不限</option>
+                  <option value="70">70 分</option>
+                  <option value="80" selected>80 分</option>
+                  <option value="90">90 分</option>
+                </select>
+              </label>
+              <button class="button button--dark" type="button" id="applyFilters"><i data-lucide="scan-search" aria-hidden="true"></i>开始扫描</button>
+              <button class="text-button" type="button" id="resetFilters">重置</button>
+            </div>
+
+            <div class="radar-layout" id="stocksRadar">
+              <div class="radar-table-wrap">
+                <table class="data-table" id="radarTable">
+                  <thead>
+                    <tr><th>股票</th><th>现价</th><th>涨跌幅</th><th>趋势</th><th>量比</th><th>雷达分</th><th>操作</th></tr>
+                  </thead>
+                  <tbody id="radarRows"></tbody>
+                </table>
+                <div class="empty-state" id="radarEmpty" hidden>
+                  <i data-lucide="search-x" aria-hidden="true"></i><strong>没有符合条件的股票</strong><span>降低雷达分或调整趋势条件后再扫描。</span>
+                </div>
+              </div>
+
+              <aside class="stock-detail" id="stockDetail" aria-live="polite">
+                <div class="stock-detail__heading">
+                  <div><span class="stock-code" id="detailCode">300308.SZ</span><h2 id="detailName">中际旭创</h2></div>
+                  <button class="icon-button star-button" type="button" id="watchButton" aria-label="加入自选"><i data-lucide="star" aria-hidden="true"></i></button>
+                </div>
+                <div class="quote-row">
+                  <strong id="detailPrice">138.56</strong>
+                  <span class="is-up" id="detailChange">+5.72%</span>
+                </div>
+                <div class="chart-toolbar">
+                  <span>价格趋势</span>
+                  <div class="range-switch" aria-label="时间范围">
+                    <button type="button" data-range="5">5日</button>
+                    <button class="is-active" type="button" data-range="20">20日</button>
+                    <button type="button" data-range="60">60日</button>
+                  </div>
+                </div>
+                <div class="price-chart" id="priceChart" role="img" aria-label="股票价格与均线趋势图"></div>
+                <div class="evidence-list">
+                  <div><span>趋势结构</span><strong id="evidenceTrend">多头排列</strong></div>
+                  <div><span>量价关系</span><strong id="evidenceVolume">放量突破</strong></div>
+                  <div><span>20日资金</span><strong class="is-up" id="evidenceFlow">+8.4亿</strong></div>
+                </div>
+                <button class="button button--risk" type="button" id="inspectRisk"><i data-lucide="shield-check" aria-hidden="true"></i>查看这只股票的风险</button>
+              </aside>
+            </div>
+
+            <div class="sector-view" id="sectorsRadar" hidden>
+              <div class="sector-grid" id="sectorGrid"></div>
+              <div class="sector-legend"><span><i class="heat heat--high"></i>强势</span><span><i class="heat heat--mid"></i>中性</span><span><i class="heat heat--low"></i>偏弱</span></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" id="page-risk" aria-labelledby="riskTitle">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow eyebrow--risk"><i data-lucide="shield-check" aria-hidden="true"></i> 六维风险模型</p>
+              <h1 id="riskTitle">股票风险体检</h1>
+              <p>先看风险来自哪里，再决定是否值得继续研究。</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button button--ghost" type="button" id="compareButton"><i data-lucide="git-compare-arrows" aria-hidden="true"></i>加入对比</button>
+              <button class="button button--primary" type="button" id="exportReport"><i data-lucide="download" aria-hidden="true"></i>导出报告</button>
+            </div>
+          </div>
+
+          <section class="risk-stock-bar">
+            <div class="risk-stock-id">
+              <span class="stock-avatar" id="riskAvatar">讯</span>
+              <div><strong id="riskName">科大讯飞</strong><span id="riskCode">002230.SZ · 软件服务</span></div>
+            </div>
+            <div class="risk-quote"><strong id="riskPrice">49.82</strong><span class="is-up" id="riskChange">+2.14%</span></div>
+            <label class="risk-stock-picker">切换股票
+              <select id="riskStockSelect"></select>
+            </label>
+          </section>
+
+          <div class="risk-grid">
+            <section class="tool-panel risk-summary">
+              <div class="tool-panel__title"><h2>综合风险</h2><span class="update-time">基于最近一期公开指标</span></div>
+              <div class="risk-gauge" id="riskGauge" role="img" aria-label="综合风险分 64 分，中等风险">
+                <svg viewBox="0 0 220 130" aria-hidden="true">
+                  <path class="gauge-track" d="M30 112 A80 80 0 0 1 190 112" pathLength="100"></path>
+                  <path class="gauge-value" id="gaugeValue" d="M30 112 A80 80 0 0 1 190 112" pathLength="100"></path>
+                </svg>
+                <div class="gauge-label"><strong id="riskScore">64</strong><span>/ 100</span><b id="riskLevel">中等风险</b></div>
+              </div>
+              <p class="risk-conclusion" id="riskConclusion">波动与估值压力较明显，财务质量稳定。适合继续观察，但不宜忽略回撤风险。</p>
+              <div class="risk-scale" aria-label="风险分级"><span>低</span><span>中</span><span>高</span></div>
+            </section>
+
+            <section class="tool-panel risk-dimensions">
+              <div class="tool-panel__title"><h2>风险拆解</h2><span class="legend-note">分数越高，风险越大</span></div>
+              <div id="riskDimensions" class="dimension-list"></div>
+            </section>
+
+            <section class="tool-panel risk-events">
+              <div class="tool-panel__title"><h2>需关注的风险事件</h2><button class="text-button" type="button" id="eventFilter">只看高风险</button></div>
+              <div class="event-list" id="riskEvents"></div>
+            </section>
+
+            <section class="tool-panel risk-evidence">
+              <div class="tool-panel__title"><h2>体检依据</h2><span class="update-time">可追溯</span></div>
+              <dl id="riskEvidence"></dl>
+              <div class="disclaimer"><i data-lucide="info" aria-hidden="true"></i><span>风险评分用于整理公开信息与研究线索，不预测涨跌，也不构成投资建议。</span></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="page simple-page" id="page-watchlist" aria-labelledby="watchlistTitle">
+          <div class="page-heading"><div><p class="eyebrow">持续跟踪</p><h1 id="watchlistTitle">我的自选</h1><p>这里汇总你在趋势雷达中收藏的股票。</p></div></div>
+          <section class="tool-panel"><div class="tool-panel__title"><h2>自选股票</h2></div><div id="watchlistContent"></div></section>
+        </section>
+
+        <section class="page simple-page" id="page-sources" aria-labelledby="sourcesTitle">
+          <div class="page-heading"><div><p class="eyebrow">数据接入</p><h1 id="sourcesTitle">数据源</h1><p>当前原型使用内置演示数据，正式版可接入行情、财务和公告接口。</p></div></div>
+          <section class="tool-panel source-list">
+            <div><i data-lucide="candlestick-chart" aria-hidden="true"></i><span><strong>行情数据</strong><small>价格、成交量、涨跌幅、板块强度</small></span><b class="source-state source-state--demo">演示</b></div>
+            <div><i data-lucide="landmark" aria-hidden="true"></i><span><strong>财务数据</strong><small>估值、盈利能力、现金流与负债</small></span><b class="source-state source-state--demo">演示</b></div>
+            <div><i data-lucide="newspaper" aria-hidden="true"></i><span><strong>公告与舆情</strong><small>监管公告、重大事项与新闻事件</small></span><b class="source-state">待接入</b></div>
+          </section>
+        </section>
+
+        <section class="page simple-page" id="page-settings" aria-labelledby="settingsTitle">
+          <div class="page-heading"><div><p class="eyebrow">信号触达</p><h1 id="settingsTitle">预警设置</h1><p>设置你希望第一时间看到的行情与风险变化。</p></div></div>
+          <section class="tool-panel settings-form">
+            <label><span><strong>趋势突破预警</strong><small>雷达分超过阈值时通知</small></span><input type="checkbox" checked /></label>
+            <label><span><strong>高风险事件预警</strong><small>出现监管、质押或财务异常时通知</small></span><input type="checkbox" checked /></label>
+            <label><span><strong>每日收盘摘要</strong><small>收盘后生成自选股简报</small></span><input type="checkbox" /></label>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="helpDialog">
+    <div class="dialog-head"><h2>雷达分怎么计算？</h2><button class="icon-button" type="button" data-close-dialog aria-label="关闭"><i data-lucide="x" aria-hidden="true"></i></button></div>
+    <p>原型按趋势结构 35%、量价关系 25%、资金变化 25%、板块共振 15% 合成雷达分。正式产品应根据真实数据回测后再确定权重。</p>
+    <div class="formula-grid"><span><b>35%</b>趋势</span><span><b>25%</b>量价</span><span><b>25%</b>资金</span><span><b>15%</b>共振</span></div>
+  </dialog>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
